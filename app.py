@@ -1,9 +1,12 @@
 import scipy
 import streamlit as st
+import time
 
 st.header('Jogando uma moeda')
 
-chart = st.line_chart([0.5])
+chart_placeholder = st.empty()
+dados = [0.5]
+chart_placeholder.line_chart(dados)
 
 def toss_coin(n):
     trial_outcomes = scipy.stats.bernoulli.rvs(p = 0.5, size = n)
@@ -17,7 +20,10 @@ def toss_coin(n):
         if r == 1:
             outcome_1_count += 1
         mean = outcome_1_count / outcome_no
-        chart.add_rows([mean])
+
+        
+        dados.append(mean)
+        chart_placeholder.line_chart(dados)
         time.sleep(0.05)
 
     return mean
