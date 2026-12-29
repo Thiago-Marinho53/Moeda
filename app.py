@@ -1,4 +1,4 @@
-import pandas
+import pandas as pd
 import scipy
 import streamlit as st
 import time
