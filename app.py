@@ -1,3 +1,4 @@
+import scipy
 import streamlit as st
 
 st.header('Jogando uma moeda')
